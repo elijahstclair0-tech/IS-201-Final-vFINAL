@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eli St. Clair | Home</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(34,197,94,0.15), transparent 26%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.45;
+    }
+
+    .navlinks a {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(17,24,39,0.95);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 18px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .stat {
+      background: rgba(31,41,55,0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat .label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat .value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .hero {
+      padding: 22px 18px 18px;
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 18px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero img {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid rgba(255,255,255,0.15);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+
+    .hero-text h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: white;
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .main {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .feature {
+      background: rgba(31,41,55,0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 10px 20px rgba(37,99,235,0.25);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn.secondary {
+      background: rgba(31,41,55,0.95);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .side {
+      padding: 18px;
+    }
+
+    .side h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .side p, .side li {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .side ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #e5e7eb;
+      background: rgba(31, 41, 55, 0.95);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .contact-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56,189,248,0.5);
+    }
+
+    .contact-box i {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      width: 20px;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: #93c5fd;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .navlinks a { margin: 0 8px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Eli St. Clair</h1>
+        <p>Finance student, investor, and entrepreneur</p>
+      </div>
+      <div class="navlinks">
+        <a href="about me.html">About Me</a>
+        <a href="resume.html">Resume</a>
+        <a href="Trivia.html">Play Trivia Game</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-header">
+          <div class="stats">
+            <div class="stat">
+              <span class="label">Focus</span>
+              <span class="value">Finance</span>
+            </div>
+            <div class="stat">
+              <span class="label">Interest</span>
+              <span class="value">Investing</span>
+            </div>
+            <div class="stat">
+              <span class="label">Goal</span>
+              <span class="value">Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero">
+          <img src="Images/Eli-Pic1.jpeg" alt="Eli St. Clair photo">
+          <div class="hero-text">
+            <h2>Welcome! My Name is Eli </h2>
+            <p>
+              I would love to connect with you! Feel free to explore the site, check out my résumé, and reach out if you'd like to chat about finance, investing, or anything else.
+            </p>
+          </div>
+        </div>
+
+        <div class="main">
+          <h2 class="section-title">What is on this site?</h2>
+          <div class="feature-grid">
+            <div class="feature">
+              <h3>About Me</h3>
+              <p>A short introduction and a clean first impression.</p>
+            </div>
+            <div class="feature">
+              <h3>Resume</h3>
+              <p>A professional HTML résumé with education, experience, and skills.</p>
+            </div>
+            <div class="feature">
+              <h3>Trivia Game</h3>
+              <p>A business and economics game with adaptive difficulty.</p>
+            </div>
+            <div class="feature">
+              <h3>Design</h3>
+              <p>A consistent dark, modern style with blue accents and card layouts.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn" href="resume.html">View Resume</a>
+            <a class="btn secondary" href="about me.html">About Me</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card side">
+        <h2>Connect With Me</h2>
+
+        <a class="contact-box" href="https://www.linkedin.com/in/eli-st-clair/" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+
+        <a class="contact-box" href="https://www.facebook.com/profile.php?id=100087853429012" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </a>
+
+        <a class="contact-box" href="mailto:estclair@byu.edu">
+          <i class="fa-solid fa-envelope"></i>
+          <span>estclair@byu.edu</span>
+        </a>
+
+        
+
+    <div class="footer">
+      www.EliStClair.com
+    </div>
+  </div>
+</body>
+</html>

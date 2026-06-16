@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business & Economics Trivia</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(34,197,94,0.15), transparent 26%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.45;
+    }
+
+    .navlinks a {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(17,24,39,0.95);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 18px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .stat {
+      background: rgba(31,41,55,0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat .label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat .value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .main {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(56,189,248,0.12);
+      color: #cffafe;
+      border: 1px solid rgba(56,189,248,0.2);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .question {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      line-height: 1.45;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .choice {
+      border: 1px solid var(--border);
+      background: rgba(31,41,55,0.95);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1.35;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .choice:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.45); }
+    .choice:disabled { cursor: default; opacity: 0.95; }
+    .choice.correct {
+      background: rgba(34,197,94,0.18);
+      border-color: rgba(34,197,94,0.7);
+      color: #dcfce7;
+    }
+    .choice.wrong {
+      background: rgba(251,113,133,0.16);
+      border-color: rgba(251,113,133,0.65);
+      color: #ffe4e6;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 10px 20px rgba(37,99,235,0.25);
+    }
+
+    .btn.secondary {
+      background: rgba(31,41,55,0.95);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      min-height: 28px;
+      margin-top: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .feedback.good { color: #86efac; }
+    .feedback.bad { color: #fda4af; }
+
+    .side {
+      padding: 18px;
+    }
+
+    .side h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .side p, .side li {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .side ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .small {
+      font-size: 0.93rem;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .footer-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .question-list {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .choices { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .navlinks a { margin: 0 8px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Business & Economics Trivia</h1>
+        <p>Answer questions, build a streak, and watch the game adjust the difficulty based on how you do. Miss a few and it eases up. Keep crushing them and it gets harder.</p>
+      </div>
+      <div class="navlinks">
+        <a href="./about me.html">About Me</a>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-header">
+          <div class="stats">
+            <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span></div>
+            <div class="stat"><span class="label">Streak</span><span class="value" id="streak">0</span></div>
+            <div class="stat"><span class="label">Difficulty</span><span class="value" id="difficulty">Medium</span></div>
+            <div class="stat"><span class="label">Question</span><span class="value" id="qnum">1</span></div>
+          </div>
+        </div>
+
+        <div class="main">
+          <div class="meta-line">
+            <span class="pill" id="topicPill">Topic: Mixed Business + Economics</span>
+            <span class="pill" id="accuracyPill">Accuracy: 0%</span>
+          </div>
+
+          <p class="question" id="questionText">Loading question...</p>
+          <div class="choices" id="choices"></div>
+
+          <div class="controls">
+            <button class="btn" id="nextBtn" disabled>Next Question</button>
+            <button class="btn secondary" id="shuffleBtn">Reset Game</button>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+          <div class="progress-wrap" aria-label="Progress bar">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card side">
+        <h2>How the adaptive difficulty works</h2>
+        <p class="small">The game changes question difficulty based on your recent answers. If you miss a question, the next one is a little easier. If you get several right in a row, it slowly gets harder.</p>
+        <ul>
+          <li>Correct answer: +1 score</li>
+          <li>Wrong answer: difficulty lowers a step</li>
+          <li>Streaks raise the difficulty faster</li>
+          <li>Every answer gives a pop-up</li>
+        </ul>
+
+        <h2 style="margin-top:18px;">Game tips</h2>
+        <p class="small">The questions are spread across accounting, economics, finance, marketing, entrepreneurship, management, and business law.</p>
+        <div class="footer-links">
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top</a>
+          <a href="resume.html">Résumé</a>
+          <a href="aboutme.html#tableau">About Me Page</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questionBank = [
+      { q: 'What does GDP stand for?', a: 'Gross Domestic Product', d: 1, t: 'Economics', c: ['Gross Domestic Product','General Debt Projection','Global Development Plan','Gross Demand Pricing'] },
+      { q: 'A market structure with many firms selling identical products is called what?', a: 'Perfect competition', d: 1, t: 'Economics', c: ['Perfect competition','Oligopoly','Monopoly','Monopolistic competition'] },
+      { q: 'What is the basic accounting equation?', a: 'Assets = Liabilities + Equity', d: 1, t: 'Accounting', c: ['Assets = Liabilities + Equity','Revenue = Costs + Assets','Profit = Assets - Liabilities','Cash = Income - Expenses'] },
+      { q: 'What do you call money owed by a business to others?', a: 'Liabilities', d: 1, t: 'Accounting', c: ['Liabilities','Equity','Revenue','Assets'] },
+      { q: 'What is the term for the extra amount charged over cost in retail?', a: 'Markup', d: 1, t: 'Marketing/Finance', c: ['Markup','Margin','Dividend','Equity'] },
+      { q: 'What kind of business has one owner?', a: 'Sole proprietorship', d: 1, t: 'Business', c: ['Sole proprietorship','Corporation','Cooperative','Partnership'] },
+      { q: 'What is inflation?', a: 'A general rise in prices over time', d: 1, t: 'Economics', c: ['A general rise in prices over time','A fall in unemployment only','A rise in taxes','A decrease in trade'] },
+      { q: 'What does ROI mean?', a: 'Return on Investment', d: 1, t: 'Finance', c: ['Return on Investment','Rate of Interest','Revenue on Income','Risk of Inflation'] },
+      { q: 'What document reports a company’s financial position at a point in time?', a: 'Balance sheet', d: 1, t: 'Accounting', c: ['Balance sheet','Income statement','Cash flow statement','Annual report'] },
+      { q: 'What is a budget?', a: 'A plan for income and spending', d: 1, t: 'Finance', c: ['A plan for income and spending','A list of employees','A tax form','A marketing slogan'] },
+
+      { q: 'What does supply usually do when price rises?', a: 'Increase', d: 1, t: 'Economics', c: ['Increase','Decrease','Stay the same always','Disappear'] },
+      { q: 'What do economists call a shortage?', a: 'When quantity demanded exceeds quantity supplied', d: 1, t: 'Economics', c: ['When quantity demanded exceeds quantity supplied','When supply exceeds demand','When taxes are too low','When profits rise'] },
+      { q: 'What is a tariff?', a: 'A tax on imported goods', d: 2, t: 'Economics', c: ['A tax on imported goods','A tax on income','A fee for advertising','A government subsidy'] },
+      { q: 'What is diversification in investing?', a: 'Spreading money across different assets', d: 2, t: 'Finance', c: ['Spreading money across different assets','Buying only one stock','Only keeping cash','Borrowing more money'] },
+      { q: 'What is a monopoly?', a: 'One firm controls the market', d: 1, t: 'Economics', c: ['One firm controls the market','Many firms sell identical products','Two firms dominate a market','A business partnership'] },
+      { q: 'In finance, what is liquidity?', a: 'How easily an asset can be turned into cash', d: 2, t: 'Finance', c: ['How easily an asset can be turned into cash','How much debt a firm has','How old a company is','How many workers a firm employs'] },
+      { q: 'What is depreciation?', a: 'A decrease in the value of an asset over time', d: 2, t: 'Accounting', c: ['A decrease in the value of an asset over time','A tax refund','An increase in sales','A marketing expense'] },
+      { q: 'What is net income?', a: 'Revenue minus expenses', d: 1, t: 'Accounting', c: ['Revenue minus expenses','Revenue plus expenses','Assets minus liabilities','Cash minus debt'] },
+      { q: 'What is break-even point?', a: 'Where total revenue equals total costs', d: 2, t: 'Business', c: ['Where total revenue equals total costs','Where profit is highest','Where debt is zero','Where inventory is lowest'] },
+      { q: 'What is opportunity cost?', a: 'The value of the next best alternative you give up', d: 2, t: 'Economics', c: ['The value of the next best alternative you give up','The total price paid','The tax on a purchase','The cost of advertising'] },
+
+      { q: 'What does CPA stand for?', a: 'Certified Public Accountant', d: 2, t: 'Accounting', c: ['Certified Public Accountant','Chief Profit Analyst','Corporate Planning Associate','Consumer Purchase Agreement'] },
+      { q: 'What is a stock dividend?', a: 'A distribution of additional shares to shareholders', d: 3, t: 'Finance', c: ['A distribution of additional shares to shareholders','A payment of rent','A government tax','A refund on expenses'] },
+      { q: 'What is market share?', a: 'A firm’s sales as a percentage of the total market', d: 2, t: 'Marketing', c: ['A firm’s sales as a percentage of the total market','The number of products in stock','The percent of profits kept','The interest rate on loans'] },
+      { q: 'What is a subsidy?', a: 'A payment or support from the government', d: 2, t: 'Economics', c: ['A payment or support from the government','A tax on profits','A private loan','A discount to customers only'] },
+      { q: 'What does MBA stand for?', a: 'Master of Business Administration', d: 1, t: 'Business Education', c: ['Master of Business Administration','Market Business Analysis','Modern Banking Agreement','Major Budget Allocation'] },
+      { q: 'What is the primary purpose of advertising?', a: 'To persuade or inform customers about a product', d: 1, t: 'Marketing', c: ['To persuade or inform customers about a product','To change accounting rules','To reduce debt automatically','To replace employees'] },
+      { q: 'What is a fixed cost?', a: 'A cost that does not change with output in the short run', d: 2, t: 'Economics', c: ['A cost that does not change with output in the short run','A cost that always doubles','A cost that only appears during holidays','A cost that equals revenue'] },
+      { q: 'What is a variable cost?', a: 'A cost that changes with production or sales', d: 2, t: 'Economics', c: ['A cost that changes with production or sales','A cost that never changes','A one-time legal fee only','A tax deduction'] },
+      { q: 'Which financial statement shows profit over a period of time?', a: 'Income statement', d: 1, t: 'Accounting', c: ['Income statement','Balance sheet','Statement of stockholders equity','Trial balance'] },
+      { q: 'What is entrepreneurship?', a: 'Starting and running a business by taking risk', d: 1, t: 'Business', c: ['Starting and running a business by taking risk','Borrowing only from the bank','Selling stocks only','Doing accounting only'] },
+
+      { q: 'What is the law of demand?', a: 'When price rises, quantity demanded usually falls', d: 2, t: 'Economics', c: ['When price rises, quantity demanded usually falls','When price rises, demand always rises','When income rises, demand always falls','When taxes fall, supply disappears'] },
+      { q: 'What is elasticity?', a: 'How responsive buyers or sellers are to a change in price or income', d: 3, t: 'Economics', c: ['How responsive buyers or sellers are to a change in price or income','How quickly a company pays debt','How many assets a firm owns','How much cash a company has'] },
+      { q: 'What is capital?', a: 'Money or assets used to start or grow a business', d: 2, t: 'Finance', c: ['Money or assets used to start or grow a business','Only office furniture','The same thing as profit','A type of tax'] },
+      { q: 'What is a bond?', a: 'A debt security that pays interest', d: 2, t: 'Finance', c: ['A debt security that pays interest','A share of ownership in a company','A marketing campaign','A cash discount'] },
+      { q: 'What is a share of stock?', a: 'A unit of ownership in a corporation', d: 1, t: 'Finance', c: ['A unit of ownership in a corporation','A loan to the company','A tax form','A shipping receipt'] },
+      { q: 'What is an audit?', a: 'An examination of financial records', d: 2, t: 'Accounting', c: ['An examination of financial records','A product launch','A customer survey only','A bank deposit'] },
+      { q: 'What is a partnership?', a: 'A business owned by two or more people', d: 1, t: 'Business', c: ['A business owned by two or more people','A business owned by the government','A business with one owner','A business with no profit goal'] },
+      { q: 'What does CEO stand for?', a: 'Chief Executive Officer', d: 1, t: 'Management', c: ['Chief Executive Officer','Central Expense Operator','Corporate Earnings Organizer','Chief Economic Officer'] },
+      { q: 'What is brand equity?', a: 'The value a brand adds to a product', d: 3, t: 'Marketing', c: ['The value a brand adds to a product','The amount of debt a company owes','The cost of shipping products','The number of employees in marketing'] },
+      { q: 'What is consumer surplus?', a: 'The difference between what consumers are willing to pay and what they actually pay', d: 3, t: 'Economics', c: ['The difference between what consumers are willing to pay and what they actually pay','The total tax paid by consumers','The profit earned by the government','The number of goods produced'] },
+
+      { q: 'What is deadweight loss?', a: 'A loss of total economic efficiency', d: 4, t: 'Economics', c: ['A loss of total economic efficiency','A rise in GDP','The value of inventory','The cost of advertising'] },
+      { q: 'What is the Phillips curve commonly used to show?', a: 'The relationship between inflation and unemployment', d: 4, t: 'Economics', c: ['The relationship between inflation and unemployment','The connection between taxes and sales','The relation between exports and imports','The link between interest and dividends'] },
+      { q: 'What is monetary policy?', a: 'Actions by a central bank to influence money supply and interest rates', d: 3, t: 'Economics', c: ['Actions by a central bank to influence money supply and interest rates','The process of budgeting by firms','The strategy of pricing products','Rules for employee hiring'] },
+      { q: 'What is fiscal policy?', a: 'Government spending and taxation decisions', d: 3, t: 'Economics', c: ['Government spending and taxation decisions','Bank lending rules only','Company dividend policy','Inventory management'] },
+      { q: 'What is present value?', a: 'The current value of a future sum of money', d: 4, t: 'Finance', c: ['The current value of a future sum of money','The value after inflation only','The price of a stock today and tomorrow','The total cost of a project'] },
+      { q: 'What is a WACC?', a: 'Weighted Average Cost of Capital', d: 4, t: 'Finance', c: ['Weighted Average Cost of Capital','Weekly Accounting Cost Check','Working Asset Cash Carry','Weighted Asset Credit Contract'] },
+      { q: 'What is an IPO?', a: 'Initial Public Offering', d: 3, t: 'Finance', c: ['Initial Public Offering','Internal Pricing Order','Investment Profit Objective','Income Payment Option'] },
+      { q: 'What is the current ratio used to measure?', a: 'Short-term liquidity', d: 3, t: 'Accounting', c: ['Short-term liquidity','Long-term brand value','Employee turnover','Market monopoly power'] },
+      { q: 'What is a ledger?', a: 'A book or system of accounts', d: 2, t: 'Accounting', c: ['A book or system of accounts','A type of tax credit','A sales funnel','A stock certificate'] },
+      { q: 'What is goodwill in accounting?', a: 'An intangible asset tied to reputation and customer relationships', d: 4, t: 'Accounting', c: ['An intangible asset tied to reputation and customer relationships','A liability from loans','A marketing slogan','A legal penalty'] },
+
+      { q: 'What is horizontal integration?', a: 'When a company acquires another company at the same stage of production', d: 4, t: 'Business Strategy', c: ['When a company acquires another company at the same stage of production','When a company buys a supplier','When a firm sells only online','When a company lowers prices'] },
+      { q: 'What is vertical integration?', a: 'When a company controls more than one stage of the supply chain', d: 3, t: 'Business Strategy', c: ['When a company controls more than one stage of the supply chain','When a company has many competitors','When a firm closes stores','When sales are seasonal'] },
+      { q: 'What does SWOT stand for?', a: 'Strengths, Weaknesses, Opportunities, Threats', d: 2, t: 'Management', c: ['Strengths, Weaknesses, Opportunities, Threats','Sales, Work, Operations, Trends','Strategy, Wealth, Ownership, Taxes','Supply, Wages, Output, Trade'] },
+      { q: 'What is a mission statement?', a: 'A statement of a company’s purpose', d: 1, t: 'Management', c: ['A statement of a company’s purpose','A list of debts','A tax schedule','An employee contract'] },
+      { q: 'What is supply chain management?', a: 'Managing the flow of goods, information, and money from suppliers to customers', d: 3, t: 'Operations', c: ['Managing the flow of goods, information, and money from suppliers to customers','Setting interest rates','Writing the annual report','Selling shares to investors'] },
+      { q: 'What is the unemployment rate?', a: 'The percentage of the labor force that is unemployed and actively seeking work', d: 2, t: 'Economics', c: ['The percentage of the labor force that is unemployed and actively seeking work','The number of people who never work','The rate of inflation','The amount of wages paid'] },
+      { q: 'What is comparative advantage?', a: 'The ability to produce a good at a lower opportunity cost', d: 4, t: 'Economics', c: ['The ability to produce a good at a lower opportunity cost','The ability to sell for the highest price','The ability to print money','The ability to avoid taxes'] },
+      { q: 'What is a trade deficit?', a: 'When imports exceed exports', d: 2, t: 'Economics', c: ['When imports exceed exports','When exports exceed imports','When taxes rise too fast','When GDP shrinks to zero'] },
+      { q: 'What is a recession?', a: 'A significant decline in economic activity', d: 2, t: 'Economics', c: ['A significant decline in economic activity','A rise in advertising spending','A growth in stock prices only','A new product launch'] },
+      { q: 'What is corporate social responsibility?', a: 'A company’s commitment to ethical and social impact', d: 3, t: 'Business Ethics', c: ['A company’s commitment to ethical and social impact','A company’s stock price target','A legal filing requirement','A sales commission plan'] },
+
+      { q: 'What is risk tolerance?', a: 'How much risk an investor is willing to accept', d: 2, t: 'Finance', c: ['How much risk an investor is willing to accept','How much debt a firm has','How fast a company grows','How much tax a person pays'] },
+      { q: 'What is compound interest?', a: 'Interest earned on both principal and prior interest', d: 2, t: 'Finance', c: ['Interest earned on both principal and prior interest','Interest paid only once','A tax on savings','A fixed monthly fee'] },
+      { q: 'What is a utility company usually considered?', a: 'A regulated provider of essential services', d: 3, t: 'Economics', c: ['A regulated provider of essential services','A luxury goods retailer','A startup with no revenue','A nonprofit marketing agency'] },
+      { q: 'What is marginal cost?', a: 'The cost of producing one additional unit', d: 3, t: 'Economics', c: ['The cost of producing one additional unit','The total cost of all units','The fixed cost of the firm','The cost of labor only'] },
+      { q: 'What is marginal revenue?', a: 'Additional revenue from selling one more unit', d: 3, t: 'Economics', c: ['Additional revenue from selling one more unit','Total revenue from all sales','Revenue after taxes','Revenue from advertising'] },
+      { q: 'What is a balance sheet equation balance?', a: 'Assets must equal liabilities plus equity', d: 1, t: 'Accounting', c: ['Assets must equal liabilities plus equity','Cash must equal profit','Revenue must equal liabilities','Expenses must equal assets'] },
+      { q: 'What is a profit margin?', a: 'Profit as a percentage of revenue', d: 2, t: 'Finance', c: ['Profit as a percentage of revenue','Revenue as a percentage of debt','Expenses as a percentage of assets','Cash as a percentage of inventory'] },
+      { q: 'What is the prime rate?', a: 'A benchmark interest rate used by banks', d: 3, t: 'Finance', c: ['A benchmark interest rate used by banks','The rate of inflation','The highest stock price of the day','A tax rate on corporations'] },
+      { q: 'What is inventory turnover?', a: 'How often inventory is sold and replaced', d: 3, t: 'Accounting', c: ['How often inventory is sold and replaced','How often employees leave','The total value of inventory','The number of suppliers'] },
+      { q: 'What is goodwill impairment?', a: 'A reduction in the recorded value of goodwill', d: 4, t: 'Accounting', c: ['A reduction in the recorded value of goodwill','A rise in sales commissions','A tax refund on purchases','A new marketing expense'] },
+
+      { q: 'What is the purpose of the Federal Reserve in the United States?', a: 'To influence money, interest rates, and financial stability', d: 4, t: 'Economics', c: ['To influence money, interest rates, and financial stability','To set company prices','To create all state laws','To audit every business daily'] },
+      { q: 'What is an index fund?', a: 'A fund designed to track a market index', d: 3, t: 'Investing', c: ['A fund designed to track a market index','A fund that only buys bonds','A tax-free bank account','A fund with one stock only'] },
+      { q: 'What is beta in investing?', a: 'A measure of a stock’s volatility relative to the market', d: 4, t: 'Investing', c: ['A measure of a stock’s volatility relative to the market','The company’s annual sales','The number of shares outstanding','The firm’s debt ratio'] },
+      { q: 'What is an exchange rate?', a: 'The value of one currency in terms of another', d: 2, t: 'Economics', c: ['The value of one currency in terms of another','The cost of shipping goods','The rate of sales growth','The tax on imports'] },
+      { q: 'What is monopolistic competition?', a: 'Many firms with differentiated products', d: 2, t: 'Economics', c: ['Many firms with differentiated products','One firm only','Two firms only','No firms at all'] },
+      { q: 'What is a sunk cost?', a: 'A cost that cannot be recovered', d: 3, t: 'Economics', c: ['A cost that cannot be recovered','A cost that changes with output','A future expected expense','A tax deduction on demand'] },
+      { q: 'What is a dividend?', a: 'A payment made to shareholders', d: 2, t: 'Finance', c: ['A payment made to shareholders','A payment to suppliers','A payment of wages','A government grant'] },
+      { q: 'What is a merger?', a: 'The combination of two companies into one', d: 1, t: 'Business Strategy', c: ['The combination of two companies into one','A stock split','A product discount','An accounting error'] },
+      { q: 'What is a franchise?', a: 'A business that uses another company’s brand and system', d: 2, t: 'Business', c: ['A business that uses another company’s brand and system','A government office','A type of bond','A tax return'] },
+      { q: 'What is a KPI?', a: 'Key Performance Indicator', d: 2, t: 'Management', c: ['Key Performance Indicator','Known Profit Index','Key Pricing Inventory','Capital Plan Item'] },
+
+      { q: 'What is price ceiling?', a: 'A legal maximum price', d: 2, t: 'Economics', c: ['A legal maximum price','A legal minimum wage','The highest price paid by a customer','The average price in a market'] },
+      { q: 'What is price floor?', a: 'A legal minimum price', d: 2, t: 'Economics', c: ['A legal minimum price','A legal maximum price','The lowest profit level','The price after discounts'] },
+      { q: 'What is an externality?', a: 'A cost or benefit affecting someone not directly involved in a transaction', d: 4, t: 'Economics', c: ['A cost or benefit affecting someone not directly involved in a transaction','A tax on exports','A company’s internal budget','A new product launch'] },
+      { q: 'What is antitrust law designed to do?', a: 'Promote competition and prevent unfair monopoly power', d: 3, t: 'Business Law', c: ['Promote competition and prevent unfair monopoly power','Raise corporate profits','Reduce consumer choices','Set employee salaries'] },
+      { q: 'What is a balance of trade?', a: 'The difference between a country’s exports and imports', d: 3, t: 'Economics', c: ['The difference between a country’s exports and imports','The difference between assets and equity','The difference between revenue and expenses','The difference between cash and debt'] },
+      { q: 'What is a business cycle?', a: 'Fluctuations in economic activity over time', d: 3, t: 'Economics', c: ['Fluctuations in economic activity over time','A company’s annual sales plan','A stock market chart only','A customer loyalty program'] },
+      { q: 'What is the job of a controller?', a: 'Oversee accounting and financial reporting', d: 4, t: 'Accounting', c: ['Oversee accounting and financial reporting','Run marketing campaigns','Set stock prices','Handle warehouse delivery'] },
+      { q: 'What is a prospectus?', a: 'A document giving details about an investment offering', d: 4, t: 'Finance', c: ['A document giving details about an investment offering','A job application form','A supplier invoice','A cash receipt'] },
+      { q: 'What is customer segmentation?', a: 'Dividing customers into groups with similar traits', d: 2, t: 'Marketing', c: ['Dividing customers into groups with similar traits','Setting employee salaries','Recording journal entries','Calculating depreciation'] },
+      { q: 'What is working capital?', a: 'Current assets minus current liabilities', d: 3, t: 'Accounting', c: ['Current assets minus current liabilities','Total liabilities minus assets','Net income minus taxes','Revenue minus inventory'] },
+
+      { q: 'What is breakeven analysis used for?', a: 'To determine how much must be sold to cover costs', d: 3, t: 'Business', c: ['To determine how much must be sold to cover costs','To calculate income tax only','To choose stock symbols','To measure advertising reach'] },
+      { q: 'What is a deferred expense?', a: 'A cost paid now but recognized later', d: 4, t: 'Accounting', c: ['A cost paid now but recognized later','A cost that can never be paid','A tax on future profit','A discounted revenue stream'] },
+      { q: 'What is market equilibrium?', a: 'Where quantity supplied equals quantity demanded', d: 2, t: 'Economics', c: ['Where quantity supplied equals quantity demanded','Where taxes are highest','Where imports exceed exports','Where profits are always zero'] },
+      { q: 'What is exchange-traded fund (ETF)?', a: 'A fund traded on stock exchanges like a stock', d: 3, t: 'Investing', c: ['A fund traded on stock exchanges like a stock','A fund only for banks','A government savings bond','A private loan contract'] },
+      { q: 'What is a subsidy in agriculture often intended to do?', a: 'Support production or lower consumer prices', d: 3, t: 'Economics', c: ['Support production or lower consumer prices','Increase foreign debt','Eliminate all trade','Raise stock market volatility'] },
+      { q: 'What is price discrimination?', a: 'Charging different prices to different customers for the same product', d: 4, t: 'Economics', c: ['Charging different prices to different customers for the same product','Charging the same price to everyone','Lowering taxes on companies','Paying employees differently'] },
+      { q: 'What is the purpose of a mission statement?', a: 'To describe why the organization exists and what it values', d: 1, t: 'Management', c: ['To describe why the organization exists and what it values','To calculate earnings per share','To list product costs','To record inventory'] },
+      { q: 'What is a competitive advantage?', a: 'Something that helps a firm outperform rivals', d: 2, t: 'Strategy', c: ['Something that helps a firm outperform rivals','A legal requirement','A type of debt','A tax form'] },
+      { q: 'What is a purchase order?', a: 'A document authorizing a purchase from a supplier', d: 2, t: 'Operations', c: ['A document authorizing a purchase from a supplier','A record of payroll','A stock dividend notice','An income statement'] },
+      { q: 'What is a cap rate?', a: 'A rate used to estimate returns on real estate investment', d: 4, t: 'Finance', c: ['A rate used to estimate returns on real estate investment','A tax on capital gains only','A measure of inflation','A bank’s savings rate'] },
+
+      { q: 'What is the purpose of a trial balance?', a: 'To check that debits equal credits', d: 3, t: 'Accounting', c: ['To check that debits equal credits','To find customer satisfaction','To calculate a stock’s volatility','To record advertising costs'] },
+      { q: 'What is amortization?', a: 'Spreading out the cost of an intangible asset or loan over time', d: 4, t: 'Accounting', c: ['Spreading out the cost of an intangible asset or loan over time','A company dividend policy','A sales discount strategy','A short-term loan only'] },
+      { q: 'What is a balance sheet snapshot of?', a: 'Assets, liabilities, and equity at one point in time', d: 1, t: 'Accounting', c: ['Assets, liabilities, and equity at one point in time','Revenue over a year','Cash flow during a month','Marketing expenses'] },
+      { q: 'What is the law of supply?', a: 'Higher prices usually lead to higher quantity supplied', d: 1, t: 'Economics', c: ['Higher prices usually lead to higher quantity supplied','Higher prices always reduce supply','Lower prices increase supply in all cases','Prices do not affect supply'] },
+      { q: 'What is a niche market?', a: 'A small, specialized segment of a larger market', d: 2, t: 'Marketing', c: ['A small, specialized segment of a larger market','The entire economy','A government-owned business','A market with no competition'] },
+      { q: 'What is a rent-seeking behavior?', a: 'Trying to gain wealth without creating new value', d: 4, t: 'Economics', c: ['Trying to gain wealth without creating new value','Buying a house to live in','Investing in a business','Saving money in a bank'] },
+      { q: 'What is operating margin?', a: 'Operating income divided by revenue', d: 4, t: 'Finance', c: ['Operating income divided by revenue','Total debt divided by equity','Cash divided by liabilities','Sales divided by inventory'] },
+      { q: 'What is a normal good?', a: 'A good for which demand rises as income rises', d: 3, t: 'Economics', c: ['A good for which demand rises as income rises','A good that is always healthy','A product with fixed price','A luxury item only'] },
+      { q: 'What is a public good?', a: 'A good that is non-rival and non-excludable', d: 4, t: 'Economics', c: ['A good that is non-rival and non-excludable','A good sold only by government','A private luxury item','A product with high markup'] },
+      { q: 'What is a budget variance?', a: 'The difference between budgeted and actual amounts', d: 3, t: 'Finance', c: ['The difference between budgeted and actual amounts','The difference between stock prices and bonds','The difference between tax rates and wages','The difference between cash and sales only'] },
+
+      { q: 'What is enterprise value?', a: 'The total value of a company including debt and equity', d: 4, t: 'Finance', c: ['The total value of a company including debt and equity','The amount of sales last month','The number of employees','The cost of marketing'] },
+      { q: 'What is a holding company?', a: 'A company that owns controlling shares in other companies', d: 4, t: 'Business', c: ['A company that owns controlling shares in other companies','A company that only sells stocks','A store that rents office space','A firm that sets interest rates'] },
+      { q: 'What is the purpose of a prospect in sales?', a: 'A potential customer or client', d: 1, t: 'Sales', c: ['A potential customer or client','A company accountant','A type of contract','A supplier invoice'] },
+      { q: 'What is a cash flow statement?', a: 'A report of cash inflows and outflows', d: 2, t: 'Accounting', c: ['A report of cash inflows and outflows','A report of employee salaries only','A report of stock prices','A report of product quality'] },
+      { q: 'What is comparative statics in economics?', a: 'Comparing equilibrium outcomes before and after a change', d: 4, t: 'Economics', c: ['Comparing equilibrium outcomes before and after a change','Predicting only stock prices','Measuring inflation every day','Calculating payroll taxes'] },
+      { q: 'What is a term loan?', a: 'A loan repaid over a fixed period', d: 2, t: 'Finance', c: ['A loan repaid over a fixed period','A loan with no repayment','A stock investment plan','A tax refund delay'] },
+      { q: 'What is a bear market?', a: 'A market where prices are generally falling', d: 2, t: 'Investing', c: ['A market where prices are generally falling','A market where prices are always rising','A market with no trading','A market with no competition'] },
+      { q: 'What is a bull market?', a: 'A market where prices are generally rising', d: 2, t: 'Investing', c: ['A market where prices are generally rising','A market where prices are generally falling','A market with no buyers','A market only for bonds'] },
+      { q: 'What is an ethics code in business?', a: 'A set of rules guiding acceptable behavior', d: 2, t: 'Business Ethics', c: ['A set of rules guiding acceptable behavior','A list of sales targets only','A tax filing deadline','A product shipping list'] },
+      { q: 'What is labor productivity?', a: 'Output per worker or per hour of work', d: 3, t: 'Economics', c: ['Output per worker or per hour of work','The number of managers in a firm','The total number of customers','The amount of taxes collected'] },
+
+      { q: 'What is a distribution channel?', a: 'The path a product takes to reach customers', d: 2, t: 'Marketing', c: ['The path a product takes to reach customers','The way a firm records expenses','The method of calculating taxes','The company’s profit margin'] },
+      { q: 'What is an annuity?', a: 'A series of equal payments made over time', d: 4, t: 'Finance', c: ['A series of equal payments made over time','A one-time stock dividend','A type of business license','A cost of goods sold method'] },
+      { q: 'What is a market bubble?', a: 'A sharp rise in prices driven by speculation', d: 4, t: 'Finance', c: ['A sharp rise in prices driven by speculation','A steady increase in wages','A new tax rule','A product launch plan'] },
+      { q: 'What is consumer confidence?', a: 'How optimistic consumers feel about the economy', d: 3, t: 'Economics', c: ['How optimistic consumers feel about the economy','The number of consumers in a store','The amount consumers pay in tax','The average consumer loan size'] },
+      { q: 'What is an income tax?', a: 'A tax on wages or earnings', d: 1, t: 'Economics', c: ['A tax on wages or earnings','A tax on imports only','A tax on property only','A tax on stock dividends only'] },
+      { q: 'What is a property tax?', a: 'A tax on real estate or land', d: 1, t: 'Economics', c: ['A tax on real estate or land','A tax on wages','A tax on sales','A tax on imports'] },
+      { q: 'What is a sales tax?', a: 'A tax applied to the sale of goods and services', d: 1, t: 'Economics', c: ['A tax applied to the sale of goods and services','A tax on property','A tax on savings','A tax on dividends'] },
+      { q: 'What is a noncompete agreement?', a: 'A contract limiting competition after employment or sale', d: 4, t: 'Business Law', c: ['A contract limiting competition after employment or sale','A contract to buy stock','A contract for advertising','A contract to reduce taxes'] },
+      { q: 'What is a trade credit?', a: 'A business borrowing arrangement with a supplier', d: 3, t: 'Finance', c: ['A business borrowing arrangement with a supplier','A bank interest rate','A stock market trade','A customer refund'] },
+      { q: 'What is a customer lifetime value?', a: 'The total expected value of a customer over time', d: 4, t: 'Marketing', c: ['The total expected value of a customer over time','The amount spent on one ad','The number of sales reps on a team','The value of inventory in a store'] }
+    ];
+
+    const state = {
+      score: 0,
+      streak: 0,
+      asked: 0,
+      correct: 0,
+      current: null,
+      currentDifficulty: 2,
+      recent: [],
+      used: new Set(),
+      locked: false
+    };
+
+    const els = {
+      score: document.getElementById('score'),
+      streak: document.getElementById('streak'),
+      difficulty: document.getElementById('difficulty'),
+      qnum: document.getElementById('qnum'),
+      topicPill: document.getElementById('topicPill'),
+      accuracyPill: document.getElementById('accuracyPill'),
+      questionText: document.getElementById('questionText'),
+      choices: document.getElementById('choices'),
+      nextBtn: document.getElementById('nextBtn'),
+      shuffleBtn: document.getElementById('shuffleBtn'),
+      feedback: document.getElementById('feedback'),
+      progressBar: document.getElementById('progressBar')
+    };
+
+    function updateUI() {
+      els.score.textContent = state.score;
+      els.streak.textContent = state.streak;
+      els.difficulty.textContent = difficultyName(state.currentDifficulty);
+      els.qnum.textContent = state.asked + 1;
+      const accuracy = state.asked === 0 ? 0 : Math.round((state.correct / state.asked) * 100);
+      els.accuracyPill.textContent = `Accuracy: ${accuracy}%`;
+      els.progressBar.style.width = `${Math.min(100, (state.asked / 30) * 100)}%`;
+    }
+
+    function difficultyName(d) {
+      if (d <= 1) return 'Easy';
+      if (d === 2) return 'Medium';
+      if (d === 3) return 'Hard';
+      return 'Expert';
+    }
+
+    function pickQuestion() {
+      const pool = questionBank.filter(q => q.d === state.currentDifficulty && !state.used.has(q.q));
+      let chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      if (!chosen) {
+        const fallback = questionBank.filter(q => !state.used.has(q.q));
+        chosen = fallback[Math.floor(Math.random() * fallback.length)];
+      }
+
+      if (!chosen) {
+        chosen = questionBank[Math.floor(Math.random() * questionBank.length)];
+        state.used.clear();
+      }
+
+      state.current = chosen;
+      state.used.add(chosen.q);
+      state.asked += 1;
+      els.topicPill.textContent = `Topic: ${chosen.t}`;
+      els.questionText.textContent = chosen.q;
+      els.feedback.textContent = '';
+      els.feedback.className = 'feedback';
+      els.choices.innerHTML = '';
+      els.nextBtn.disabled = true;
+      state.locked = false;
+
+      const options = shuffle([...chosen.c]);
+      options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.textContent = option;
+        btn.addEventListener('click', () => handleAnswer(btn, option));
+        els.choices.appendChild(btn);
+      });
+      updateUI();
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function handleAnswer(button, selected) {
+      if (state.locked) return;
+      state.locked = true;
+      const allButtons = [...document.querySelectorAll('.choice')];
+      const correct = state.current.a;
+      const isCorrect = selected === correct;
+
+      allButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) btn.classList.add('correct');
+      });
+
+      if (isCorrect) {
+        state.score += 1;
+        state.correct += 1;
+        state.streak += 1;
+        state.currentDifficulty = Math.min(4, state.currentDifficulty + (state.streak >= 2 ? 1 : 0));
+        button.classList.add('correct');
+        els.feedback.textContent = 'Good job';
+        els.feedback.className = 'feedback good';
+        alert('good job');
+      } else {
+        state.streak = 0;
+        state.currentDifficulty = Math.max(1, state.currentDifficulty - 1);
+        button.classList.add('wrong');
+        els.feedback.textContent = `Darn!! Correct answer: ${correct}`;
+        els.feedback.className = 'feedback bad';
+        alert('darn!!');
+      }
+
+      state.recent.push(isCorrect);
+      if (state.recent.length > 5) state.recent.shift();
+      els.nextBtn.disabled = false;
+      updateUI();
+    }
+
+    function resetGame() {
+      state.score = 0;
+      state.streak = 0;
+      state.asked = 0;
+      state.correct = 0;
+      state.currentDifficulty = 2;
+      state.recent = [];
+      state.used = new Set();
+      state.locked = false;
+      els.progressBar.style.width = '0%';
+      pickQuestion();
+    }
+
+    els.nextBtn.addEventListener('click', () => {
+      if (state.asked >= 25 && state.used.size >= questionBank.length) {
+        els.questionText.textContent = 'You have gone through the full question bank! Reset to play again.';
+        els.choices.innerHTML = '';
+        els.nextBtn.disabled = true;
+        return;
+      }
+      pickQuestion();
+    });
+
+    els.shuffleBtn.addEventListener('click', resetGame);
+
+    // Start game
+    updateUI();
+    pickQuestion();
+  </script>
+</body>
+</html>
